@@ -17,7 +17,8 @@ export default function SecretGate({ onUnlock }: { onUnlock: () => void }) {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (open) return;
-    if (val.trim().toLowerCase() === config.secretAnswer.trim().toLowerCase()) {
+    const norm = (x: string) => x.toLowerCase().replace(/\s+/g, "");
+    if (norm(val) === norm(config.secretAnswer)) {
       setOpen(true);
       const r = document.getElementById("lock")?.getBoundingClientRect();
       const x = r ? r.left + r.width / 2 : innerWidth / 2, y = r ? r.top + r.height / 2 : innerHeight / 2;
