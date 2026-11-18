@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 const CANDLES = [58, 88, 120, 152, 182];
 
 /** Animated SVG birthday cake. `lit` toggles the flames; smoke puffs when they go out. */
-export default function Cake({ lit }: { lit: boolean }) {
+export default function Cake({ lit, candles = true }: { lit: boolean; candles?: boolean }) {
   return (
     <svg viewBox="0 0 240 230" className="mx-auto w-64 sm:w-80" role="img" aria-label={lit ? "Birthday cake with lit candles" : "Birthday cake, candles blown out"}>
       <defs>
@@ -19,8 +19,8 @@ export default function Cake({ lit }: { lit: boolean }) {
       <rect x="50" y="94" width="140" height="50" rx="10" fill="url(#cakeA)" />
       <path d="M50 104 q12 16 23 0 q12 16 23 0 q12 16 23 0 q12 16 23 0 q12 16 23 0 q12 16 22 0 v-10 h-140z" fill="#fff4f8" />
       <circle cx="75" cy="168" r="3" fill="#e8c98a" /><circle cx="120" cy="175" r="3" fill="#e8c98a" /><circle cx="165" cy="168" r="3" fill="#e8c98a" />
-      {CANDLES.map((x, i) => (
-        <g key={x}>
+      {candles && CANDLES.map((x, i) => (
+        <motion.g key={x} initial={{ opacity: 0, y: -24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.18, type: "spring" }}>
           <rect x={x - 3.5} y="62" width="7" height="34" rx="2" fill={i % 2 ? "#e8c98a" : "#f2a6c4"} />
           <path d={`M${x - 3.5} 70 l7 4 M${x - 3.5} 78 l7 4 M${x - 3.5} 86 l7 4`} stroke="#fff" strokeOpacity=".5" strokeWidth="1.5" />
           <AnimatePresence>
@@ -37,7 +37,7 @@ export default function Cake({ lit }: { lit: boolean }) {
                 initial={{ opacity: 0.7, pathLength: 0 }} animate={{ opacity: 0, pathLength: 1, y: -14 }} transition={{ duration: 2.2 }} />
             )}
           </AnimatePresence>
-        </g>
+        </motion.g>
       ))}
     </svg>
   );

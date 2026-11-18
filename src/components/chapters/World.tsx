@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, type TargetAndTransition } from "framer-motion";
-import { Heart, Image as ImageIcon, MessageCircle, Smile, Sparkles, Laugh, type LucideIcon } from "lucide-react";
+import { Heart, Zap, Image as ImageIcon, MessageCircle, Smile, Sparkles, Laugh, type LucideIcon } from "lucide-react";
 import { missYouMessages, worldCards, type WorldCard } from "../../data/world";
 import { pick } from "../../lib/utils";
 import ChapterHeader from "../ui/ChapterHeader";
@@ -9,7 +9,7 @@ import Reveal from "../ui/Reveal";
 import Gallery from "../ui/Gallery";
 import Burst, { type BurstHandle } from "../ui/Burst";
 
-const ICONS: Record<WorldCard["icon"], LucideIcon> = { laugh: Laugh, image: ImageIcon, sparkles: Sparkles, smile: Smile, message: MessageCircle, heart: Heart };
+const ICONS: Record<WorldCard["icon"], LucideIcon> = { laugh: Laugh, image: ImageIcon, sparkles: Sparkles, smile: Smile, zap: Zap, message: MessageCircle, heart: Heart };
 
 // Each card has its own idle animation for the icon.
 const IDLE: Record<WorldCard["icon"], TargetAndTransition> = {
@@ -17,6 +17,7 @@ const IDLE: Record<WorldCard["icon"], TargetAndTransition> = {
   image: { scale: [1, 1.15, 1] },
   sparkles: { rotate: [0, 180, 360], scale: [1, 1.2, 1] },
   smile: { y: [0, -5, 0] },
+  zap: { rotate: [-12, 12, -12], scale: [1, 1.2, 1] },
   message: { x: [-2, 3, -2] },
   heart: { scale: [1, 1.25, 1, 1.18, 1] },
 };
@@ -78,7 +79,7 @@ export default function World() {
       </div>
 
       <Reveal className="mx-auto mt-20 flex max-w-xl flex-col items-center px-5 text-center">
-        <button onClick={miss} className="glow-btn !px-7 !py-4">Click when you miss me</button>
+        <button onClick={miss} className="glow-btn !px-7 !py-4">Click if you miss me 🥺</button>
         <div className="mt-8 min-h-[7rem] w-full" aria-live="polite">
           <AnimatePresence mode="wait">
             {msg && (

@@ -8,7 +8,9 @@ const LINES: { text: string; status?: string; delay: number }[] = [
   { text: "Loading memories...", status: "SUCCESS", delay: 1200 },
   { text: "Loading smiles...", status: "SUCCESS", delay: 1000 },
   { text: "Loading our little moments...", status: "SUCCESS", delay: 1000 },
-  { text: "Loading endless love...", status: "SUCCESS", delay: 1000 },
+  { text: "Loading little fights...", status: "SUCCESS", delay: 1000 },
+  { text: "Loading endless love...", status: "SUCCESS", delay: 1100 },
+  { text: "System successfully initialized.", delay: 900 },
 ];
 
 export default function Intro({ onEnter }: { onEnter: () => void }) {

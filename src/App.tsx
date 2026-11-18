@@ -3,11 +3,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import Starfield from "./components/ui/Starfield";
 import CustomCursor from "./components/ui/CustomCursor";
 import MusicButton from "./components/ui/MusicButton";
+import SecretTerminal from "./components/ui/SecretTerminal";
 import EasterEgg from "./components/ui/EasterEgg";
 import Intro from "./components/chapters/Intro";
 import Hero from "./components/chapters/Hero";
 const Story = lazy(() => import("./components/chapters/Story"));
 const Universe = lazy(() => import("./components/chapters/Universe"));
+const MemoryStars = lazy(() => import("./components/chapters/MemoryStars"));
+const Soundtrack = lazy(() => import("./components/chapters/Soundtrack"));
+const Capsule = lazy(() => import("./components/chapters/Capsule"));
 const World = lazy(() => import("./components/chapters/World"));
 const Reasons = lazy(() => import("./components/chapters/Reasons"));
 const Future = lazy(() => import("./components/chapters/Future"));
@@ -40,6 +44,7 @@ export default function App() {
         ) : (
           <motion.main key="main" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6 }} className="relative z-10">
             <MusicButton />
+            <SecretTerminal />
             {birthday && (
               <div className="fixed left-1/2 top-3 z-[90] -translate-x-1/2 rounded-full border border-gold/50 bg-[#1a0f3d]/80 px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest text-gold backdrop-blur"
                 style={{ top: "max(.75rem, env(safe-area-inset-top))" }}>
@@ -49,10 +54,13 @@ export default function App() {
             <Hero />
             <Suspense fallback={<div className="min-h-[50svh]" />}>
             <Story />
+            <MemoryStars />
             <Universe />
             <World />
+            <Soundtrack />
             <Reasons />
             <Future />
+            <Capsule />
             <Birthday />
             </Suspense>
             <footer className="relative z-10 pb-10 text-center">

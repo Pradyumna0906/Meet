@@ -29,21 +29,29 @@ function Countdown({ ms }: { ms: number }) {
   );
 }
 
-type Stage = "cake" | "out" | "celebrate";
+type Stage = "wish" | "cake" | "out" | "celebrate";
 
 export default function Birthday() {
   const { birthday, ms } = useBirthday();
-  const [stage, setStage] = useState<Stage>("cake");
+  const [stage, setStage] = useState<Stage>("wish");
   const [opened, setOpened] = useState(false);
   const burst = useRef<BurstHandle>(null);
 
-  const blowOut = () => setStage((s) => (s === "cake" ? "out" : s));
+  const stageRef = useRef<Stage>("wish");
+  stageRef.current = stage;
+  const blowOut = () => {
+    if (stageRef.current !== "cake") return;
+    stageRef.current = "out";
+    setStage("out");
+    setTimeout(() => celebrate(), 1600);
+  };
+
   const mic = useBlow(blowOut);
 
-  const celebrate = () => {
+  function celebrate() {
     setStage("celebrate");
     burst.current?.fireworks(); burst.current?.confetti(); burst.current?.hearts();
-  };
+  }
 
   // Birthday celebration mode: shower of confetti when the finale first scrolls into view.
   const sec = useRef<HTMLElement>(null);
@@ -69,10 +77,15 @@ export default function Birthday() {
             Happy Birthday,<br />my favourite human!
           </motion.h3>
 
-          <div className="mt-12"><Cake lit={stage === "cake"} /></div>
+          <div className="mt-12"><Cake lit={stage === "cake"} candles={stage !== "wish"} /></div>
 
           <div className="mt-8 min-h-[9rem]">
             <AnimatePresence mode="wait">
+              {stage === "wish" && (
+                <motion.div key="wishbtn" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <button onClick={() => setStage("cake")} className="glow-btn !px-8 !py-4">Make a wish, my love ❤️</button>
+                </motion.div>
+              )}
               {stage === "cake" && (
                 <motion.div key="blow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center gap-4">
                   <p className="h-serif text-xl italic text-lavender/90">Make a wish… then blow out the candles.</p>
@@ -89,8 +102,7 @@ export default function Birthday() {
               )}
               {stage === "out" && (
                 <motion.div key="wish" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex flex-col items-center gap-5">
-                  <p className="h-serif text-2xl italic text-white">May every wish you made come true.</p>
-                  <button onClick={celebrate} className="glow-btn flex items-center gap-2 !px-8 !py-4"><PartyPopper size={16} /> Celebrate</button>
+                  <p className="h-serif text-2xl italic text-white">May every wish you made come true. ✨</p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -103,6 +115,7 @@ export default function Birthday() {
 
               {opened && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 7, duration: 2 }} className="mt-24">
+                  <p className="h-serif text-gold-grad mb-6 text-3xl uppercase sm:text-5xl">Happy Birthday, my favourite human. ❤️</p>
                   <p className="font-mono text-2xl text-gold-grad sm:text-5xl"><span className="text-lavender/80">const</span> us = <span className="font-serif italic">forever</span>;</p>
                   <p className="h-serif mt-6 text-2xl italic text-white sm:text-3xl">Happy Birthday, my love. Here’s to us, today and always. ❤️</p>
                   <button onClick={() => { burst.current?.fireworks(); burst.current?.hearts(); }} className="glow-btn mt-10">Again ✨</button>

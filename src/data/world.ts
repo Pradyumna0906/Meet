@@ -2,7 +2,7 @@
 export interface WorldCard {
   id: string;
   title: string;
-  icon: "laugh" | "image" | "sparkles" | "smile" | "message" | "heart";
+  icon: "laugh" | "image" | "sparkles" | "smile" | "zap" | "message" | "heart";
   hint: string;
   items: string[];
   photos?: string[]; // only used by the "favourite pictures" card
@@ -23,6 +23,11 @@ export const worldCards: WorldCard[] = [
     "PLACEHOLDER — a song that is secretly 'her song'",
     "PLACEHOLDER — a smell, a place, a colour",
     "PLACEHOLDER — a random thing that makes you think of her",
+  ]},
+  { id: "fights", title: "Our Silly Fights", icon: "zap", hint: "tap to review the case", items: [
+    "PLACEHOLDER — the silliest thing you ever argued about",
+    "PLACEHOLDER — who was actually right (it was her)",
+    "PLACEHOLDER — how it ended (probably with laughing)",
   ]},
   { id: "funny", title: "Our Funny Moments", icon: "smile", hint: "tap to relive", items: [
     "PLACEHOLDER — the time something went hilariously wrong",
