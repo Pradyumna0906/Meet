@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { music } from "../../lib/audio";
 import { prefersReducedMotion } from "../../lib/utils";
+import { config } from "../../data/config";
 
 const LINES: { text: string; status?: string; delay: number }[] = [
   { text: "Initializing something special...", delay: 500 },
@@ -57,7 +58,13 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
         </div>
       </div>
 
-      <div className="mt-8 h-16">
+      {ready && (
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2 }} className="mt-8 text-center">
+          <p className="font-mono text-2xl text-gold-grad sm:text-4xl"><span className="text-lavender/80">const</span> us = <span className="font-serif italic">forever</span>;</p>
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[.3em] text-lavender/70">Starring {config.herName} &amp; {config.yourName}</p>
+        </motion.div>
+      )}
+      <div className="mt-6 h-16">
         {ready && (
           <motion.button initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}
             onClick={enter} className="glow-btn">

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { milestones } from "../../data/milestones";
+import { milestones } from "../../data/memories";
 import ChapterHeader from "../ui/ChapterHeader";
 import Photo from "../ui/Photo";
 

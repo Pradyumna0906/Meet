@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { memoryStars } from "../../data/constellation";
+import { memoryStars, redThreadQuote } from "../../data/constellation";
 import { fx } from "../../lib/fx";
 import ChapterHeader from "../ui/ChapterHeader";
 import Photo from "../ui/Photo";
@@ -24,7 +24,7 @@ export default function MemoryStars() {
 
   return (
     <section id="stars" className="relative z-10 py-20 md:py-28">
-      <ChapterHeader no="05" kicker="constellation of memories" title="Every Star Is a Memory" sub="Tap a star. Light them all, and see what we've drawn." />
+      <ChapterHeader no="05" kicker="constellation of memories" title="The Red Thread" sub="Tap a star. Light them all, and see what we've drawn." />
       <div className="relative mx-auto aspect-square w-[calc(100%-2.5rem)] max-w-xl overflow-hidden rounded-3xl border border-white/10"
         style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(124,77,255,.2), rgba(10,5,35,.65))" }}>
         <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden>
@@ -56,6 +56,7 @@ export default function MemoryStars() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, duration: 1.2 }} className="mt-8 px-6 text-center">
             <p className="h-serif text-gold-grad text-4xl italic sm:text-5xl">Our universe.</p>
             <p className="mt-3 text-lavender/80">Every memory, one star at a time — and together they spell a heart.</p>
+            <p className="font-hand mt-6 text-3xl text-rose sm:text-4xl">“{redThreadQuote}”</p>
           </motion.div>
         )}
       </AnimatePresence>

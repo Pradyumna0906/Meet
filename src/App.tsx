@@ -7,6 +7,7 @@ import EasterEgg from "./components/ui/EasterEgg";
 import SecretTerminal from "./components/ui/SecretTerminal";
 import GlobalFx from "./components/ui/GlobalFx";
 import Loader from "./components/ui/Loader";
+import TitleCard from "./components/ui/TitleCard";
 import SecretGate from "./components/chapters/SecretGate";
 import Intro from "./components/chapters/Intro";
 import Hero from "./components/chapters/Hero";
@@ -19,12 +20,11 @@ const GitLog = lazy(() => import("./components/chapters/GitLog"));
 const MemoryStars = lazy(() => import("./components/chapters/MemoryStars"));
 const Universe = lazy(() => import("./components/chapters/Universe"));
 const World = lazy(() => import("./components/chapters/World"));
-const Soundtrack = lazy(() => import("./components/chapters/Soundtrack"));
 const TwelveReasons = lazy(() => import("./components/chapters/TwelveReasons"));
 const Reasons = lazy(() => import("./components/chapters/Reasons"));
 const Future = lazy(() => import("./components/chapters/Future"));
 const Capsule = lazy(() => import("./components/chapters/Capsule"));
-const Letter = lazy(() => import("./components/chapters/Letter"));
+const Credits = lazy(() => import("./components/chapters/Credits"));
 const Birthday = lazy(() => import("./components/chapters/Birthday"));
 const FinalQuestion = lazy(() => import("./components/chapters/FinalQuestion"));
 
@@ -50,6 +50,7 @@ export default function App() {
       <Starfield heart={phase === "intro"} />
       <CustomCursor />
       <GlobalFx />
+      <div className="grain" aria-hidden />
 
       <AnimatePresence mode="wait">
         {phase === "loading" && <Loader key="loader" onDone={() => setPhase("gate")} />}
@@ -68,19 +69,25 @@ export default function App() {
             <Hero />
             <Suspense fallback={<div className="min-h-[50svh]" />}>
               <Together />
+              <TitleCard ep="Episode 1" title="The Meeting" caption="Every great story starts with a first hello." />
               <Story />
-              <GitLog />
-              <MemoryStars />
+              <TitleCard ep="Episode 2" title="Plot Twist: You" caption="Nobody expected this to be the best part." />
               <Universe />
+              <TitleCard ep="Episode 3" title="Side Quests" caption="The small things that became everything." />
               <World />
-              <Soundtrack />
+              <GitLog />
+              <TitleCard ep="Episode 4" title="Reasons" caption="A non-exhaustive list." />
               <TwelveReasons />
               <Reasons />
+              <TitleCard ep="Episode 5" title="The Red Thread" caption="Some threads are tied before we ever meet." />
+              <MemoryStars />
               <Future />
+              <TitleCard ep="Episode 6" title="Open When…" caption="For the days you need me, and I'm not there." />
               <Capsule />
-              <Letter />
+              <TitleCard ep="Special Episode" title="Birthday Special" caption={birthday ? "Today is all about you." : "Premieres 10 December, 00:00 IST."} />
               <Birthday />
               {birthday && <FinalQuestion />}
+              <Credits />
             </Suspense>
             <footer className="relative z-10 pb-10 text-center">
               <button onClick={() => setTaps((t) => t + 1)} aria-label="A tiny star" className="p-4 text-lavender/30 transition hover:text-gold">✦</button>

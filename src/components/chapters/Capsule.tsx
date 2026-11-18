@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Mail, X } from "lucide-react";
-import { capsule, capsuleTitle } from "../../data/capsule";
+import { capsule, capsuleTitle } from "../../data/openWhen";
 import ChapterHeader from "../ui/ChapterHeader";
 import Reveal from "../ui/Reveal";
 
@@ -17,7 +17,7 @@ export default function Capsule() {
             <button onClick={() => setOpen(c.id)} className="glass flex w-full items-center gap-4 rounded-2xl p-4 text-left transition hover:-translate-y-1">
               <span className="text-2xl" aria-hidden>{c.emoji}</span>
               <span className="flex-1 font-serif text-lg text-white">{c.label}</span>
-              <Mail size={16} className="text-gold" />
+              <Mail size={16} className="text-gold" aria-hidden />
             </button>
           </Reveal>
         ))}
@@ -30,8 +30,9 @@ export default function Capsule() {
               className="relative max-h-[85svh] w-full max-w-md overflow-y-auto rounded-2xl bg-[#f6f0e6] p-8 text-[#3a2a55] shadow-2xl">
               <button aria-label="Close" onClick={() => setOpen(null)} className="absolute right-3 top-3 p-2 opacity-60"><X size={18} /></button>
               <p className="font-mono text-[11px] uppercase tracking-widest opacity-60">open {letter.label.toLowerCase()}</p>
-              <p className="mt-4 font-serif text-xl leading-relaxed">{letter.text}</p>
-              <p className="mt-6 font-serif italic">— always yours ♥</p>
+              <motion.p initial={{ opacity: 0, y: 24, clipPath: "inset(0 0 100% 0)" }} animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }} transition={{ delay: 0.4, duration: 1.2 }}
+                className="font-hand mt-4 text-2xl leading-8">{letter.text}</motion.p>
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }} className="font-hand mt-6 text-2xl">— always yours, ♥</motion.p>
             </motion.article>
           </motion.div>
         )}

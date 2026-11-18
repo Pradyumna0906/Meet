@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { config } from "../../data/config";
 import { prefersReducedMotion } from "../../lib/utils";
 import { fx } from "../../lib/fx";
+import SkyLayers from "../ui/SkyLayers";
 
 /** First screen after entering: typewriter greeting, title, tagline, tappable moon (easter egg). */
 export default function Hero() {
@@ -29,6 +30,7 @@ export default function Hero() {
 
   return (
     <section className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-5 text-center">
+      <SkyLayers />
       <button onClick={tapMoon} aria-label="The moon" className="absolute right-6 top-20 h-12 w-12 rounded-full transition hover:scale-110 sm:right-16 sm:top-24">
         <span className="block h-full w-full rounded-full" style={{ background: "radial-gradient(circle at 35% 35%, #fff8e1, #e8c98a 60%, #b48f4f)", boxShadow: "0 0 40px rgba(232,201,138,.55)" }} />
         <span className="absolute -right-1 -top-1 h-11 w-11 rounded-full bg-midnight" style={{ transform: "translate(25%,-10%)", background: "#120a34" }} />

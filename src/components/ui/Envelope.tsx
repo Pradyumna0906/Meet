@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { birthdayLetter as L } from "../../data/birthday-letter";
+import { birthdayLetter as L } from "../../data/letter";
 import { fx } from "../../lib/fx";
 import VoicePlayer from "./VoicePlayer";
 

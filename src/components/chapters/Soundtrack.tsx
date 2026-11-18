@@ -1,5 +1,5 @@
 import { Music2, ExternalLink } from "lucide-react";
-import { soundtrack } from "../../data/soundtrack";
+import { soundtrack } from "../../data/songs";
 import ChapterHeader from "../ui/ChapterHeader";
 import Reveal from "../ui/Reveal";
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
-import { gitCommits } from "../../data/git-commits";
+import { gitCommits } from "../../data/commits";
 import { prefersReducedMotion } from "../../lib/utils";
 import ChapterHeader from "../ui/ChapterHeader";
 

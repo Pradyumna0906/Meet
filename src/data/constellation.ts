@@ -1,6 +1,9 @@
 // Memory constellation. ✏️ Add/remove memories (8–12 looks best).
 // Star positions are generated automatically along a heart outline, so when she finds them all
 // the lines join up into a heart. Photos: /public/photos/star-N.jpg
+// Shown when she has found every star. ✏️ Edit freely.
+export const redThreadQuote = "Of every star in the sky, the moon always returned to Rohini.";
+
 export interface MemoryStar { id: string; x: number; y: number; date: string; title: string; message: string; photo?: string }
 type Base = Omit<MemoryStar, "x" | "y" | "id">;
 

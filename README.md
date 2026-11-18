@@ -9,26 +9,28 @@ npm run dev        # http://localhost:5173  (add --host to open on your phone vi
 npm run build      # static output in dist/
 ```
 
-## Flow
-Loading heart → **secret gate** → terminal intro → hero (typewriter) → together-counter → timeline → git log → memory constellation → "You changed my universe" → our little world → soundtrack → 12 reasons → 100 reasons → future → time capsule → letter → birthday (cake) → final question.
+## Flow (a K-drama in 6 episodes)
+Loading heart → **"now streaming" lock screen** (secret question + countdown) → opening credits (terminal boot, title card, "Starring…") → hero → together-counter →
+**Ep 1 The Meeting** (timeline) → **Ep 2 Plot Twist: You** → **Ep 3 Side Quests** (little world, git log, secret terminal `>_`) → **Ep 4 Reasons** (12 flip cards + 100 hearts) →
+**Ep 5 The Red Thread** (memory stars → heart + the Rohini line, then the future) → **Ep 6 Open When…** → **Birthday Special** (cake, mic/tap blow-out, fireworks, lanterns, letter + voice note) → final question → end credits (soundtrack, "Season 2: loading…").
 
-The cake + final question appear on **Dec 10 (Asia/Kolkata)**; before that the finale shows a countdown. Everything else is open year-round.
+The cake, letter and final question unlock on **Dec 10 (Asia/Kolkata)**; before that the special shows a countdown. Everything else stays open year-round.
 Test any time: `?birthday=1` (birthday mode) or `?birthday=0` (countdown).
 
 ## Edit your content (all in `src/data/`)
 | File | What |
 |---|---|
 | `config.ts` | names, nickname, anniversary date, **secret question/answer/hint**, music + voice-note paths |
-| `milestones.ts` | timeline (date, photo, title, text) |
-| `git-commits.ts` | the "git log of us" terminal |
+| `memories.ts` | timeline (date, photo, title, text) |
+| `commits.ts` | the "git log of us" terminal |
 | `constellation.ts` | memory stars (positions auto-form a heart) |
 | `universe-message.ts` | "You changed my universe" text |
 | `world.ts` | little-world cards, "miss me" messages, easter-egg text |
-| `soundtrack.ts` | songs (links only, no audio) |
+| `songs.ts` | songs (links only, no audio) |
 | `reasons12.ts` / `reasons.ts` | 12 flip cards (+bonus) / 100 reasons |
-| `future-dreams.ts` | future tabs |
-| `capsule.ts` | "Open when…" letters |
-| `birthday-letter.ts` | the handwritten letter |
+| `future.ts` | future tabs |
+| `openWhen.ts` | "Open when…" letters |
+| `letter.ts` | the handwritten letter |
 | `terminal.ts` | secret-terminal replies |
 
 Everything marked `PLACEHOLDER` is yours to replace. The moon's hidden message is in `src/components/chapters/Hero.tsx`.

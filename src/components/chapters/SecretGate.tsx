@@ -41,8 +41,11 @@ export default function SecretGate({ onUnlock }: { onUnlock: () => void }) {
         {open ? <Unlock size={38} strokeWidth={1.3} /> : <Lock size={38} strokeWidth={1.3} />}
       </motion.div>
 
-      <p className="chapter-label mt-8">// access restricted</p>
-      <h1 className="h-serif text-gold-grad mt-3 text-3xl sm:text-5xl">Only one person can open this.</h1>
+      <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-rose/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[.3em] text-rose">
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose" /> now streaming
+      </p>
+      <p className="chapter-label mt-4">const us = forever; — a K-drama in 6 episodes</p>
+      <h1 className="h-serif text-gold-grad mt-3 text-3xl sm:text-5xl">Only one person can watch this.</h1>
 
       {!birthday && (
         <p className="mt-5 font-mono text-xs tracking-wider text-lavender/70" role="timer" aria-live="off">

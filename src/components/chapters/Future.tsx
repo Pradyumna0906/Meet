@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { futureIntro, futureTabs } from "../../data/future-dreams";
+import { futureIntro, futureTabs } from "../../data/future";
 import ChapterHeader from "../ui/ChapterHeader";
 import Reveal from "../ui/Reveal";
 

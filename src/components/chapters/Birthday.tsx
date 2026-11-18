@@ -7,6 +7,8 @@ import { useBlow } from "../../hooks/useBlow";
 import { splitMs } from "../../lib/birthday";
 import ChapterHeader from "../ui/ChapterHeader";
 import Cake from "../ui/Cake";
+import Envelope from "../ui/Envelope";
+import Lanterns from "../ui/Lanterns";
 import Burst, { type BurstHandle } from "../ui/Burst";
 
 function Countdown({ ms }: { ms: number }) {
@@ -66,6 +68,7 @@ export default function Birthday() {
   return (
     <section ref={sec} id="birthday" className="relative z-10 min-h-[100svh] py-24 md:py-32">
       <Burst ref={burst} />
+      {stage === "celebrate" && <Lanterns />}
       <ChapterHeader no="07" kicker={birthday ? "the birthday surprise" : "countdown"} title={birthday ? "The Birthday Surprise" : "Almost time"} />
 
       {!birthday ? <Countdown ms={ms} /> : (
@@ -113,6 +116,10 @@ export default function Birthday() {
                 <p className="font-mono text-2xl text-gold-grad sm:text-5xl"><span className="text-lavender/80">const</span> us = <span className="font-serif italic">forever</span>;</p>
                 <p className="h-serif mt-6 text-2xl italic text-white sm:text-3xl">Happy Birthday, my love. Here’s to us, today and always. ❤️</p>
                 <button onClick={() => { burst.current?.fireworks(); burst.current?.hearts(); burst.current?.confetti(); }} className="glow-btn mt-10">Again ✨</button>
+              </motion.div>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 5, duration: 1.5 }} className="mt-28">
+                <p className="mb-10 font-hand text-3xl text-lavender">One more thing — a letter, just for you…</p>
+                <Envelope />
               </motion.div>
             </motion.div>
           )}
