@@ -1,38 +1,64 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { memoryStars } from "../../data/constellation";
+import { fx } from "../../lib/fx";
 import ChapterHeader from "../ui/ChapterHeader";
 import Photo from "../ui/Photo";
 
-/** A galaxy where every star is a memory. Tap one to open it. */
+/** Night sky where each star is a memory. Tapped stars join the previous one; finding all reveals a heart. */
 export default function MemoryStars() {
   const [active, setActive] = useState<string | null>(null);
-  const [seen, setSeen] = useState<Set<string>>(new Set());
+  const [order, setOrder] = useState<string[]>([]);
   const star = memoryStars.find((s) => s.id === active);
-  const pts = memoryStars.map((s) => `${s.x},${s.y}`).join(" ");
+  const complete = order.length === memoryStars.length;
+  const byId = (id: string) => memoryStars.find((s) => s.id === id)!;
 
-  const pick = (id: string) => { setActive(id); setSeen((v) => new Set(v).add(id)); };
+  const pick = (id: string) => { setActive(id); setOrder((o) => (o.includes(id) ? o : [...o, id])); };
+
+  useEffect(() => {
+    if (complete && active === null) for (let i = 0; i < 4; i++) setTimeout(() => fx("sparkle", innerWidth / 2, innerHeight / 2), i * 200);
+  }, [complete, active]);
+
+  const trail = order.slice(1).map((id, i) => ({ a: byId(order[i]), b: byId(id), key: order[i] + id }));
+  const heartPath = memoryStars.map((s, i) => `${i ? "L" : "M"}${s.x} ${s.y}`).join(" ") + " Z";
 
   return (
     <section id="stars" className="relative z-10 py-20 md:py-28">
-      <ChapterHeader no="02·b" kicker="memory constellation" title="Every Star Is a Memory" sub="Tap a star. Light them all." />
-      <div className="relative mx-auto aspect-[4/5] w-[calc(100%-2.5rem)] max-w-4xl overflow-hidden rounded-3xl border border-white/10 sm:aspect-[16/9]"
-        style={{ background: "radial-gradient(ellipse at 50% 40%, rgba(124,77,255,.18), rgba(10,5,35,.6))" }}>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <motion.polyline points={pts} fill="none" stroke="rgba(201,182,255,.35)" strokeWidth="0.25" vectorEffect="non-scaling-stroke"
-            initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 3 }} />
+      <ChapterHeader no="05" kicker="constellation of memories" title="Every Star Is a Memory" sub="Tap a star. Light them all, and see what we've drawn." />
+      <div className="relative mx-auto aspect-square w-[calc(100%-2.5rem)] max-w-xl overflow-hidden rounded-3xl border border-white/10"
+        style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(124,77,255,.2), rgba(10,5,35,.65))" }}>
+        <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden>
+          {trail.map((t) => (
+            <motion.line key={t.key} x1={t.a.x} y1={t.a.y} x2={t.b.x} y2={t.b.y} stroke="#e8c98a" strokeOpacity=".7" strokeWidth=".4" strokeLinecap="round"
+              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8 }} />
+          ))}
+          {complete && (
+            <motion.path d={heartPath} fill="rgba(242,166,196,.12)" stroke="#f2a6c4" strokeWidth=".6" strokeLinejoin="round"
+              initial={{ pathLength: 0, fillOpacity: 0 }} animate={{ pathLength: 1, fillOpacity: 1 }} transition={{ duration: 2.2 }} />
+          )}
         </svg>
-        {memoryStars.map((s, i) => (
-          <motion.button key={s.id} aria-label={`Memory: ${s.title}`} onClick={() => pick(s.id)}
-            initial={{ opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.4 + i * 0.3, type: "spring" }}
-            whileHover={{ scale: 1.4 }} className="absolute flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
-            style={{ left: `${s.x}%`, top: `${s.y}%` }}>
-            <span className="absolute h-8 w-8 animate-pulse rounded-full" style={{ background: seen.has(s.id) ? "radial-gradient(#e8c98a88,transparent 70%)" : "radial-gradient(#f2a6c488,transparent 70%)", animationDelay: `${i * 0.4}s` }} />
-            <span className={`h-2.5 w-2.5 rounded-full ${seen.has(s.id) ? "bg-gold" : "bg-white"}`} style={{ boxShadow: "0 0 10px #fff" }} />
-          </motion.button>
-        ))}
+        {memoryStars.map((s, i) => {
+          const found = order.includes(s.id);
+          return (
+            <motion.button key={s.id} aria-label={`Memory star: ${s.title}`} onClick={() => pick(s.id)}
+              initial={{ opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.15, type: "spring" }}
+              whileHover={{ scale: 1.4 }} className="absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
+              <span className="absolute h-8 w-8 animate-pulse rounded-full" style={{ background: found ? "radial-gradient(#e8c98a99,transparent 70%)" : "radial-gradient(#ffffff55,transparent 70%)", animationDelay: `${i * 0.35}s` }} />
+              <span className={`h-2.5 w-2.5 rounded-full ${found ? "bg-gold" : "bg-white"}`} style={{ boxShadow: "0 0 10px #fff" }} />
+            </motion.button>
+          );
+        })}
       </div>
-      <p className="mt-4 text-center font-mono text-xs tracking-widest text-gold/80">{seen.size} / {memoryStars.length} stars lit</p>
+      <p className="mt-4 text-center font-mono text-xs tracking-widest text-gold/80" aria-live="polite">{order.length} / {memoryStars.length} stars found</p>
+
+      <AnimatePresence>
+        {complete && active === null && (
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, duration: 1.2 }} className="mt-8 px-6 text-center">
+            <p className="h-serif text-gold-grad text-4xl italic sm:text-5xl">Our universe.</p>
+            <p className="mt-3 text-lavender/80">Every memory, one star at a time — and together they spell a heart.</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {star && (

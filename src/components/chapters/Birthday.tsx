@@ -7,7 +7,6 @@ import { useBlow } from "../../hooks/useBlow";
 import { splitMs } from "../../lib/birthday";
 import ChapterHeader from "../ui/ChapterHeader";
 import Cake from "../ui/Cake";
-import Envelope from "../ui/Envelope";
 import Burst, { type BurstHandle } from "../ui/Burst";
 
 function Countdown({ ms }: { ms: number }) {
@@ -34,7 +33,6 @@ type Stage = "wish" | "cake" | "out" | "celebrate";
 export default function Birthday() {
   const { birthday, ms } = useBirthday();
   const [stage, setStage] = useState<Stage>("wish");
-  const [opened, setOpened] = useState(false);
   const burst = useRef<BurstHandle>(null);
 
   const stageRef = useRef<Stage>("wish");
@@ -109,18 +107,13 @@ export default function Birthday() {
           </div>
 
           {stage === "celebrate" && (
-            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 1 }} className="mt-10">
-              <p className="mb-10 font-serif text-xl italic text-lavender">A little something is waiting for you…</p>
-              <div className="pb-8"><Envelope onOpen={() => { setOpened(true); burst.current?.hearts(); }} /></div>
-
-              {opened && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 7, duration: 2 }} className="mt-24">
-                  <p className="h-serif text-gold-grad mb-6 text-3xl uppercase sm:text-5xl">Happy Birthday, my favourite human. ❤️</p>
-                  <p className="font-mono text-2xl text-gold-grad sm:text-5xl"><span className="text-lavender/80">const</span> us = <span className="font-serif italic">forever</span>;</p>
-                  <p className="h-serif mt-6 text-2xl italic text-white sm:text-3xl">Happy Birthday, my love. Here’s to us, today and always. ❤️</p>
-                  <button onClick={() => { burst.current?.fireworks(); burst.current?.hearts(); }} className="glow-btn mt-10">Again ✨</button>
-                </motion.div>
-              )}
+            <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, type: "spring", bounce: 0.3 }} className="mt-6">
+              <p className="h-serif text-gold-grad text-4xl sm:text-6xl">Happy Birthday, {config.nickname}! 🎂</p>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3, duration: 2 }} className="mt-14">
+                <p className="font-mono text-2xl text-gold-grad sm:text-5xl"><span className="text-lavender/80">const</span> us = <span className="font-serif italic">forever</span>;</p>
+                <p className="h-serif mt-6 text-2xl italic text-white sm:text-3xl">Happy Birthday, my love. Here’s to us, today and always. ❤️</p>
+                <button onClick={() => { burst.current?.fireworks(); burst.current?.hearts(); burst.current?.confetti(); }} className="glow-btn mt-10">Again ✨</button>
+              </motion.div>
             </motion.div>
           )}
         </div>

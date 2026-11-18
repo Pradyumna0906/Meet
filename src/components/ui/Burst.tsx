@@ -6,6 +6,7 @@ export interface BurstHandle {
   fireworks: () => void;
   hearts: () => void;
   sparkle: (x: number, y: number) => void;
+  heart: (x: number, y: number) => void;
 }
 
 type P = { x: number; y: number; vx: number; vy: number; life: number; max: number; size: number; color: string; kind: "rect" | "dot" | "heart"; rot: number; vr: number; g: number };
@@ -79,6 +80,11 @@ const Burst = forwardRef<BurstHandle>((_, ref) => {
         add({ x: Math.random() * w, y: h + 20, vx: (Math.random() - 0.5) * 0.8, vy: -1.5 - Math.random() * 2, max: 300, size: 8 + Math.random() * 12, kind: "heart", color: ["#f2a6c4", "#ffd1e3", "#c9b6ff"][i % 3], rot: (Math.random() - 0.5) * 0.4 });
         run();
       }, i * 110));
+    },
+    heart(x, y) {
+      if (reduce()) return;
+      add({ x, y, vx: (Math.random() - 0.5) * 0.6, vy: -0.6 - Math.random() * 0.6, max: 50, size: 4 + Math.random() * 3, kind: "heart", color: Math.random() > 0.5 ? "#f2a6c4" : "#c9b6ff" });
+      run();
     },
     sparkle(x, y) {
       if (reduce()) return;

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { config } from "../../data/config";
 import { easterEgg } from "../../data/world";
+import { fx } from "../../lib/fx";
 
 /** Hidden surprise: type the secret word anywhere, or tap the footer star 7 times. */
 export default function EasterEgg({ tapSignal }: { tapSignal: number }) {
@@ -12,8 +13,10 @@ export default function EasterEgg({ tapSignal }: { tapSignal: number }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key.length !== 1) return;
-      buf.current = (buf.current + e.key.toLowerCase()).slice(-config.easterEggWord.length);
-      if (buf.current === config.easterEggWord.toLowerCase()) { setOpen(true); buf.current = ""; }
+      if ((e.target as HTMLElement)?.tagName === "INPUT") return; // don't trigger while answering the gate / terminal
+      buf.current = (buf.current + e.key.toLowerCase()).slice(-24);
+      if (buf.current.endsWith(config.easterEggWord.toLowerCase())) { setOpen(true); buf.current = ""; }
+      else if (buf.current.endsWith("iloveyou")) { fx("hearts"); fx("hearts"); buf.current = ""; }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

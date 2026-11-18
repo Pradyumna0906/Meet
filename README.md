@@ -1,30 +1,49 @@
 # const us = forever;
 
-An interactive birthday experience. React + TypeScript + Vite + Tailwind v4 + Framer Motion + GSAP ScrollTrigger + Lenis.
+A private, interactive birthday experience. React + TypeScript + Vite + Tailwind v4 + Framer Motion + GSAP ScrollTrigger + Lenis. No backend, no tracking.
 
+## Run locally
 ```
 npm install
-npm run dev        # develop
-npm run build      # production build -> dist/ (deploy anywhere static: Netlify, Vercel, GitHub Pages)
+npm run dev        # http://localhost:5173  (add --host to open on your phone via your Wi-Fi IP)
+npm run build      # static output in dist/
 ```
 
-## Personalise (all content lives in `src/data/`)
+## Flow
+Loading heart → **secret gate** → terminal intro → hero (typewriter) → together-counter → timeline → git log → memory constellation → "You changed my universe" → our little world → soundtrack → 12 reasons → 100 reasons → future → time capsule → letter → birthday (cake) → final question.
+
+The cake + final question appear on **Dec 10 (Asia/Kolkata)**; before that the finale shows a countdown. Everything else is open year-round.
+Test any time: `?birthday=1` (birthday mode) or `?birthday=0` (countdown).
+
+## Edit your content (all in `src/data/`)
 | File | What |
 |---|---|
-| `config.ts` | names, birthday, tagline, music file, easter-egg word |
-| `milestones.ts` | Chapter 2 timeline (date, photo, title, text) |
-| `universe-message.ts` | Chapter 3 message |
-| `world.ts` | Chapter 4 cards, "miss me" messages, easter-egg text |
-| `gallery.ts` | lightbox gallery |
-| `reasons.ts` | Chapter 5 — 100 reasons |
-| `future-dreams.ts` | Chapter 6 |
-| `birthday-letter.ts` | Chapter 7 letter |
+| `config.ts` | names, nickname, anniversary date, **secret question/answer/hint**, music + voice-note paths |
+| `milestones.ts` | timeline (date, photo, title, text) |
+| `git-commits.ts` | the "git log of us" terminal |
+| `constellation.ts` | memory stars (positions auto-form a heart) |
+| `universe-message.ts` | "You changed my universe" text |
+| `world.ts` | little-world cards, "miss me" messages, easter-egg text |
+| `soundtrack.ts` | songs (links only, no audio) |
+| `reasons12.ts` / `reasons.ts` | 12 flip cards (+bonus) / 100 reasons |
+| `future-dreams.ts` | future tabs |
+| `capsule.ts` | "Open when…" letters |
+| `birthday-letter.ts` | the handwritten letter |
+| `terminal.ts` | secret-terminal replies |
 
-Everything marked `PLACEHOLDER` is yours to replace. Put photos in `public/photos/` (names match the data files; missing photos show a labelled placeholder). Put music at `public/music/ambient.mp3` (otherwise a soft generated pad plays).
+Everything marked `PLACEHOLDER` is yours to replace. The moon's hidden message is in `src/components/chapters/Hero.tsx`.
 
-## Birthday logic
-Uses `Asia/Kolkata`. Before Dec 10 the finale shows a countdown; on Dec 10 it switches to birthday mode (cake, mic/tap blow-out, fireworks, envelope letter).
-Test: `?birthday=1` forces birthday mode, `?birthday=0` forces the countdown.
+## Photos & audio
+- Photos: put files in `public/photos/` using the names referenced in the data files (or change the names). Missing photos show a labelled placeholder, never a broken image.
+- Music: `public/music/ambient.mp3` (optional; a soft generated pad plays if absent). Starts only after a tap.
+- Voice note: `public/audio/voice-note.mp3` (optional; the player is hidden if the file is missing).
 
-## Easter egg
-Type `forever` anywhere, or tap the small ✦ in the footer 7 times.
+## Easter eggs
+Type `forever` (secret note) · type `iloveyou` (heart rain) · tap the moon 5× · tap the footer ✦ 7× · open the `>_` terminal (or press `` ` ``) · open the browser console.
+
+## Deploy (Vercel)
+1. Push this folder to a **private** GitHub repo. 2. vercel.com → New Project → import it (framework: Vite, defaults are fine). 3. Share the unlisted `*.vercel.app` URL.
+Heads-up: the secret gate is a fun lock, not security — the answer is readable in the JS, and anything in `public/` is reachable by URL. Don't upload anything truly private.
+
+## Rollback
+`git tag` lists saved versions (`v1-baseline`, `v2-features`, `v3-gate-and-more`). Restore one with `git checkout <tag> -- .`
