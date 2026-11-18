@@ -1,0 +1,56 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-midnight: #0b0620;
+  --color-navy: #0e1233;
+  --color-plum: #2a1458;
+  --color-lavender: #c9b6ff;
+  --color-rose: #f2a6c4;
+  --color-gold: #e8c98a;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { background: #0b0620; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0; overflow-x: hidden; color: #efe9ff;
+  font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+  background: #0b0620;
+}
+#root { overflow-x: clip; }
+img { max-width: 100%; }
+
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px rgba(5,0,25,.45), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.text-gold-grad {
+  background: linear-gradient(90deg, #f3dcae, #f2a6c4 60%, #c9b6ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.glow-btn {
+  position: relative; border-radius: 999px; padding: .95rem 2rem;
+  font-family: var(--font-mono); letter-spacing: .18em; font-size: .78rem; text-transform: uppercase;
+  color: #fff; border: 1px solid rgba(232,201,138,.6);
+  background: rgba(232,201,138,.08);
+  box-shadow: 0 0 24px rgba(242,166,196,.35), inset 0 0 18px rgba(232,201,138,.12);
+  transition: box-shadow .3s, background .3s, transform .2s; cursor: pointer;
+}
+.glow-btn:hover { box-shadow: 0 0 44px rgba(242,166,196,.6), inset 0 0 24px rgba(232,201,138,.2); background: rgba(232,201,138,.16); }
+.glow-btn:active { transform: scale(.97); }
+.glow-btn:focus-visible, button:focus-visible { outline: 2px solid #e8c98a; outline-offset: 3px; }
+
+.chapter-label { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: #e8c98a; opacity: .85; }
+.h-serif { font-family: var(--font-serif); font-weight: 500; line-height: 1.05; }
+
+@media (hover: hover) and (pointer: fine) { .has-cursor, .has-cursor * { cursor: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-thumb { background: #3a2a70; border-radius: 3px; }
