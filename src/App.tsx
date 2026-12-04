@@ -11,6 +11,7 @@ import TitleCard from "./components/ui/TitleCard";
 import SecretGate from "./components/chapters/SecretGate";
 import Intro from "./components/chapters/Intro";
 import Hero from "./components/chapters/Hero";
+import BinaryPortrait from "./components/chapters/BinaryPortrait";
 import { useLenis } from "./hooks/useLenis";
 import { useBirthday } from "./hooks/useBirthday";
 
@@ -92,6 +93,7 @@ export default function App() {
             <footer className="relative z-10 pb-10 text-center">
               <button onClick={() => setTaps((t) => t + 1)} aria-label="A tiny star" className="p-4 text-lavender/30 transition hover:text-gold">✦</button>
             </footer>
+            <BinaryPortrait />
           </motion.main>
         )}
       </AnimatePresence>

@@ -20,5 +20,9 @@ export const config = {
   musicFile: "/music/ambient.mp3",        // optional; a gentle generated pad plays if missing
   voiceNoteFile: "/audio/voice-note.mp3", // optional; the voice-note player is hidden if missing
 
+  binaryPortraits: [
+    { src: "/photos/portrait-gold.jpg", label: "The golden evening", crop: { x: 0.04, y: 0.01, width: 0.92, height: 0.96 }, focus: { x: 0.62, y: 0.20 } },
+    { src: "/photos/portrait-blue.jpg", label: "The blue chapter", crop: { x: 0.04, y: 0.01, width: 0.92, height: 0.96 }, focus: { x: 0.38, y: 0.20 } },
+  ],
   easterEggWord: "forever",               // type anywhere → secret message
 };
