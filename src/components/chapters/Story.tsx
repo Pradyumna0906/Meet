@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { milestones } from "../../data/memories";
 import ChapterHeader from "../ui/ChapterHeader";
-import Photo from "../ui/Photo";
+import MemoryMediaView from "../ui/MemoryMediaView";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,7 +43,7 @@ export default function Story() {
                     <motion.div whileHover={{ rotate: 0, scale: 1.03 }} initial={{ rotate: left ? -2.5 : 2.5 }}
                       animate={{ y: [0, -5, 0] }} transition={{ y: { duration: 5 + i * 0.4, repeat: Infinity, ease: "easeInOut" } }}
                       className="mx-auto w-full max-w-[18rem] bg-[#f6f0e6] p-2.5 pb-9 shadow-2xl shadow-black/50 sm:max-w-xs">
-                      <Photo src={m.photo} alt={m.title} className="aspect-square w-full" label={`PHOTO · ${m.title}`} />
+                      <MemoryMediaView media={m.media} className="aspect-square w-full" label={`PHOTO · ${m.title}`} />
                       <p className="mt-2 text-center font-serif text-sm italic text-[#4a3a60]">{m.title}</p>
                     </motion.div>
                     <div className="mt-5 px-1">

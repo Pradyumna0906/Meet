@@ -1,14 +1,65 @@
-// Photo gallery (opens in a lightbox). ✏️ Drop images in /public/photos/ and list them here.
-// Missing files automatically show a labelled placeholder, so nothing breaks while you gather photos.
-export interface GalleryPhoto { src: string; caption: string }
+import { image, video, type MemoryMedia } from "./media";
 
-export const gallery: GalleryPhoto[] = [
-  { src: "/photos/gallery-1.jpg", caption: "PLACEHOLDER — caption 1" },
-  { src: "/photos/gallery-2.jpg", caption: "PLACEHOLDER — caption 2" },
-  { src: "/photos/gallery-3.jpg", caption: "PLACEHOLDER — caption 3" },
-  { src: "/photos/gallery-4.jpg", caption: "PLACEHOLDER — caption 4" },
-  { src: "/photos/gallery-5.jpg", caption: "PLACEHOLDER — caption 5" },
-  { src: "/photos/gallery-6.jpg", caption: "PLACEHOLDER — caption 6" },
-  { src: "/photos/gallery-7.jpg", caption: "PLACEHOLDER — caption 7" },
-  { src: "/photos/gallery-8.jpg", caption: "PLACEHOLDER — caption 8" },
+export interface GalleryItem { media: MemoryMedia; caption: string }
+
+const photo = (filename: string, caption: string): GalleryItem => ({ media: image(filename, caption), caption });
+const clip = (filename: string, caption: string): GalleryItem => ({ media: video(filename, caption), caption });
+
+/** Every source file in pic is represented here once; story and star highlights may repeat. */
+export const gallery: GalleryItem[] = [
+  photo("first meet first interaction.jpg", "Our first meet and first interaction"),
+  photo("our first unofficeal date.jpg", "Our first unofficial date"),
+  photo("first consert.jpg", "Our first concert"),
+  photo("movie date doraemon.jpg", "Our Doraemon movie date"),
+  photo("the moment i started loving you.jpg", "The moment I started loving you"),
+  photo("a random filmy proposal.jpg", "A random filmy proposal"),
+  clip("a public confession.mp4", "A public confession with a little movie-scene energy"),
+  photo("our first love ratri.jpg", "Our first Love Ratri"),
+  clip("VID_20250927_123538_461.mp4", "A festive dance on September 27"),
+  photo("MyImage-1793738089-00.jpg", "Love Ratri, dressed up and together"),
+  photo("MyImage-1793738089-04.jpg", "Another little Love Ratri moment"),
+  photo("MyImage-1793738089-05.jpg", "A festival-night photo to keep"),
+  photo("MyImage-1793773511-02.jpg", "One more colorful festival-night frame"),
+  photo("MyImage-1793773511-04.jpg", "A sweet moment from the celebration"),
+  photo("MyImage-1793773511-06.jpg", "The lights, the outfits, and us"),
+  photo("those unfogatable nights.jpg", "Those unforgettable nights with friends"),
+  photo("the long walk day.jpg", "The long walk day with the crew"),
+  photo("random long ride.jpg", "A random long ride"),
+  photo("mannubhawan tekti.jpg", "A visit to Manubhawan Tekri"),
+  photo("IMG_20251209_225246_128.jpg", "A quiet pause at the viewpoint"),
+  photo("IMG_20251209_225304_305.jpg", "A close moment at the rocky lookout"),
+  clip("VID_20251211_062324_310.mp4", "A clip from our December outing"),
+  clip("VID_20251211_115728_305.mp4", "One more clip from the December outing"),
+  photo("IMG_20251210_125606951_HDR.jpg", "Exploring the old stone landmark"),
+  photo("IMG_20251210_140705998_HDR.jpg", "A day out among the old arches"),
+  photo("IMG_20251210_140733911_HDR.jpg", "One more frame from the same outing"),
+  photo("IMG_20251211_195312_621.jpg", "A quick portrait from the evening out"),
+  photo("MyImage-1793733403-00.jpg", "A date-day snapshot"),
+  photo("MyImage-1793733403-03.jpg", "A closer selfie from the same outing"),
+  photo("a random masti.jpg", "A little random masti"),
+  photo("fit check.png", "A quick fit check before the day began"),
+  photo("group study.png", "Group study, with company"),
+  photo("late night video call.png", "A late-night video call"),
+  photo("Screenshot_20250722-182302.png", "A video call saved on July 22"),
+  photo("Screenshot_20251107-232901.WhatsApp.png", "A playful pose from a video call"),
+  photo("Screenshot_20260120-180447.WhatsApp.png", "A smiling video-call frame from January"),
+  photo("Screenshot_20260120-180632.WhatsApp.png", "One more January video-call moment"),
+  photo("Screenshot_20260804-002551.Instagram.png", "A sweet note from your August story"),
+  photo("just an year ago on your birthday.jpg", "A birthday memory from a year ago"),
+  photo("IMG-20250825-WA0021.jpg", "A meal with familiar faces"),
+  photo("68921824_IMG-20251205-WA0093.jpg", "An outdoor selfie with one of our favorite people"),
+  photo("20251127_110423.jpg", "Together in the middle of the campus crowd"),
+  photo("20251127_112150.jpg", "An NSS day spent showing up for others"),
+  photo("200065180_IMG-20251205-WA0030.jpg", "A day with our people at the event"),
+  photo("IMG-20251109-WA0014.jpg", "The award moment, from the crowd"),
+  photo("IMG-20251109-WA0017.jpg", "A closer look at the team celebration"),
+  photo("IMG-20251109-WA0019.jpg", "One more frame from the event"),
+  photo("our first win.JPG", "Our first win at Oriental TechHack 2.0"),
+  photo("winning togater.JPG", "Winning together with the whole team"),
+  photo("your first speech.heif", "Your first speech"),
+  photo("IMG_20251031_204906_720.jpg", "A night-out snapshot from October 31"),
+  photo("IMG_20251031_204912_227.jpg", "Another little moment from October 31"),
+  photo("IMG_20251031_204914_218.jpg", "One more October 31 keepsake"),
+  photo("IMG_20251111_213714_318.jpg", "A November evening selfie"),
+  photo("IMG_20251111_213719_218.jpg", "Another selfie from that November evening"),
 ];

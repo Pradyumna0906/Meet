@@ -1,22 +1,53 @@
-﻿// Timeline milestones. ✏️ Replace every PLACEHOLDER with your real story.
-// photo: put images in /public/photos/ and reference as "/photos/first-meeting.jpg".
-// If the file is missing, a tasteful placeholder is shown automatically.
+import { image, video, type MemoryMedia } from "./media";
+
 export interface Milestone {
   id: string;
-  date: string;        // free text, e.g. "14 Feb 2024"
+  date: string;
   title: string;
   description: string;
-  photo?: string;
-  tag: string;         // small label
+  media: MemoryMedia;
+  tag: string;
 }
 
 export const milestones: Milestone[] = [
-  { id: "m1", tag: "The beginning", date: "PLACEHOLDER · date", title: "The day we first met", description: "PLACEHOLDER — Write about where you were, what she wore, what you noticed first.", photo: "/photos/first-meeting.jpg" },
-  { id: "m2", tag: "Hello, world", date: "PLACEHOLDER · date", title: "Our first conversation", description: "PLACEHOLDER — What did you talk about? Who texted first? What made you smile?", photo: "/photos/first-conversation.jpg" },
-  { id: "m3", tag: "Milestone", date: "PLACEHOLDER · date", title: "When it became official", description: "PLACEHOLDER — The moment things became 'us'.", photo: "/photos/official.jpg" },
-  { id: "m4", tag: "Favourite", date: "PLACEHOLDER · date", title: "A favourite memory", description: "PLACEHOLDER — A day you would replay again and again.", photo: "/photos/favourite.jpg" },
-  { id: "m5", tag: "Laughter", date: "PLACEHOLDER · date", title: "That funny moment", description: "PLACEHOLDER — The one you both still laugh about.", photo: "/photos/funny.jpg" },
-  { id: "m6", tag: "Special date", date: "PLACEHOLDER · date", title: "A date to remember", description: "PLACEHOLDER — A trip, a dinner, a walk — whatever made it special.", photo: "/photos/special-date.jpg" },
-  { id: "m7", tag: "Anniversary", date: "PLACEHOLDER · date", title: "Our first anniversary", description: "PLACEHOLDER — One whole year. How did it feel?", photo: "/photos/anniversary.jpg" },
-  { id: "m8", tag: "Little things", date: "PLACEHOLDER · date", title: "An ordinary day that felt special", description: "PLACEHOLDER — Late-night calls, shared playlists, debugging together…", photo: "/photos/ordinary.jpg" },
+  {
+    id: "m1", tag: "The beginning", date: "Our first chapter", title: "First meet, first interaction",
+    description: "The first meeting and the first little interaction that started our story.",
+    media: image("first meet first interaction.jpg", "Our first meet and first interaction"),
+  },
+  {
+    id: "m2", tag: "Firsts", date: "02 Jun 2025", title: "Our first unofficial date",
+    description: "Our first unofficial date, saved just as it happened.",
+    media: image("our first unofficeal date.jpg", "Our first unofficial date"),
+  },
+  {
+    id: "m3", tag: "A night out", date: "A concert memory", title: "Our first concert",
+    description: "One of those nights that belongs in the story of us.",
+    media: image("first consert.jpg", "Our first concert"),
+  },
+  {
+    id: "m4", tag: "The little things", date: "02 Jun 2025", title: "The moment I started loving you",
+    description: "Looking back, this is where I can trace that feeling to.",
+    media: image("the moment i started loving you.jpg", "The moment I started loving you"),
+  },
+  {
+    id: "m5", tag: "Festival nights", date: "27 Sep 2025", title: "Our first Love Ratri",
+    description: "A bright, lively night—and a moment together in the middle of it all.",
+    media: video("VID_20250927_123538_461.mp4", "A festive dance at Love Ratri"),
+  },
+  {
+    id: "m6", tag: "A little drama", date: "10 Dec 2025", title: "A public confession",
+    description: "A real-life scene with a little filmy-proposal energy.",
+    media: video("a public confession.mp4", "A public confession"),
+  },
+  {
+    id: "m7", tag: "Out and about", date: "11 Dec 2025", title: "The long walk day",
+    description: "A day out, a long walk, and a memory worth keeping.",
+    media: video("VID_20251211_062324_310.mp4", "A clip from our December outing"),
+  },
+  {
+    id: "m8", tag: "A shared win", date: "30 Apr 2026", title: "Our first win together",
+    description: "A shared win at Oriental TechHack 2.0.",
+    media: image("our first win.JPG", "Our first win together"),
+  },
 ];

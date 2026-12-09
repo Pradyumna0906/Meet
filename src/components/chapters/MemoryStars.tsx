@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { memoryStars, redThreadQuote } from "../../data/constellation";
 import { fx } from "../../lib/fx";
 import ChapterHeader from "../ui/ChapterHeader";
-import Photo from "../ui/Photo";
+import MemoryMediaView from "../ui/MemoryMediaView";
 
 /** Night sky where each star is a memory. Tapped stars join the previous one; finding all reveals a heart. */
 export default function MemoryStars() {
@@ -67,7 +67,7 @@ export default function MemoryStars() {
             className="fixed inset-0 z-[150] flex items-center justify-center bg-[#05020f]/75 p-5 backdrop-blur-sm" onClick={() => setActive(null)}>
             <motion.div initial={{ scale: 0.7, y: 40 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, opacity: 0 }} transition={{ type: "spring", stiffness: 190, damping: 18 }}
               onClick={(e) => e.stopPropagation()} className="glass max-h-[90svh] w-full max-w-sm overflow-y-auto rounded-3xl p-5">
-              <div className="bg-[#f6f0e6] p-2 pb-6 shadow-xl"><Photo src={star.photo} alt={star.title} className="aspect-square w-full" label={`PHOTO · ${star.title}`} /></div>
+              <div className="bg-[#f6f0e6] p-2 pb-6 shadow-xl"><MemoryMediaView media={star.media} className="aspect-square w-full" label={`PHOTO · ${star.title}`} /></div>
               <p className="chapter-label mt-4 !text-[10px]">{star.date}</p>
               <h3 className="h-serif mt-1 text-2xl text-white">{star.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-lavender/85">{star.message}</p>
